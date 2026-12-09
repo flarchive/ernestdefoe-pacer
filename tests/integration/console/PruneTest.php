@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ErnestDefoe\Pacer\Tests\integration\console;
+
+use Carbon\Carbon;
+use Flarum\Testing\integration\ConsoleTestCase;
+use PHPUnit\Framework\Attributes\Test;
+
+/** pacer:prune drops only ledger rows older than the longest window any rule or group limit has. */
+class PruneTest extends ConsoleTestCase
+{
+    #[Test]
+    public function only_rows_no_window_can_reach_are_deleted(): void
+    {
+        $this->extension('flarum-tags', 'ernestdefoe-pacer');
+        $this->prepareDatabase([
+            'tags' => [['id' => 2, 'name' => 'Buy/Sell/Trade', 'slug' => 'bst', 'position' => 0]],
+            'pacer_rules' => [['id' => 1, 'tag_id' => 2, 'include_children' => true, 'max_discussions' => 1, 'period_hours' => 72, 'group_limits' => '[{"groupId":5,"max":3,"periodHours":240}]']],
+            'pacer_starts' => [
+                ['id' => 1, 'user_id' => 1, 'rule_id' => 1, 'paid' => false, 'created_at' => Carbon::now()->subHours(100)],
+                ['id' => 2, 'user_id' => 1, 'rule_id' => 1, 'paid' => false, 'created_at' => Carbon::now()->subHours(300)],
+            ],
+        ]);
+
+        $this->assertStringContainsString('1 old records deleted.', $this->runCommand(['command' => 'pacer:prune']));
+        $this->assertSame([1], $this->database()->table('pacer_starts')->pluck('id')->map(fn ($id) => (int) $id)->all(), 'Inside the 240-hour group window: kept');
+    }
+}
