@@ -1,0 +1,99 @@
+.PacerRules {
+  &-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  &-kiosk {
+    margin-bottom: 16px;
+  }
+
+  &-field .Select {
+    width: 100%;
+  }
+
+  &-empty {
+    color: var(--muted-color);
+  }
+
+  &-card {
+    align-self: stretch;
+    padding: 16px;
+    border: 1px solid var(--control-bg);
+    border-radius: var(--border-radius, 6px);
+    background: var(--body-bg);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  &-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  &-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+
+    > span:first-child {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-color);
+    }
+
+    &--tag {
+      flex: 1 1 220px;
+    }
+
+    &--max .FormControl {
+      width: 90px;
+    }
+  }
+
+  &-period {
+    display: flex;
+    gap: 6px;
+
+    input.FormControl {
+      width: 80px;
+    }
+
+    .Select {
+      width: auto;
+    }
+  }
+
+  &-groups {
+    padding-top: 8px;
+    border-top: 1px solid var(--control-bg);
+
+    h4 {
+      margin: 0 0 4px;
+      color: var(--text-color);
+    }
+  }
+
+  &-groupRow {
+    margin-bottom: 8px;
+
+    .Checkbox {
+      margin: 0 0 8px;
+    }
+  }
+
+  &-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
